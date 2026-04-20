@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FAQ Chatbot</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        #chatbox { width: 100%; height: 300px; border: 1px solid #ccc; padding: 10px; overflow-y: auto; }
+        #input { width: 80%; padding: 10px; }
+        #send { padding: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>FAQ Customer Support Chatbot</h2>
+
+<div id="chatbox"></div>
+
+<input id="input" type="text" placeholder="Ask a question...">
+<button id="send">Send</button>
+
+<script>
+document.getElementById("send").onclick = function () {
+    const message = document.getElementById("input").value;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message })
+    })
+    .then(res => res.json())
+    .then(data => {
+        const chatbox = document.getElementById("chatbox");
+        chatbox.innerHTML += "<p><strong>You:</strong> " + message + "</p>";
+        chatbox.innerHTML += "<p><strong>Bot:</strong> " + data.response + "</p>";
+        document.getElementById("input").value = "";
+        chatbox.scrollTop = chatbox.scrollHeight;
+    });
+};
+</script>
+
+</body>
+</html>
